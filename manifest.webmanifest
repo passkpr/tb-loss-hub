@@ -1,12 +1,12 @@
 {
-  "name": "중국 로스 신상 허브",
-  "short_name": "로스 신상",
+  "name": "중국신상",
+  "short_name": "중국신상",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#F2F2F7",
-  "theme_color": "#F2F2F7",
+  "theme_color": "#D42024",
   "icons": [
     {
       "src": "icon-192.png",
