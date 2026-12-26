@@ -200,6 +200,53 @@ h1.lt{margin:0;font-size:33px;font-weight:700;letter-spacing:-.034em;line-height
 .dchip.all{border:1px dashed var(--label-3)}
 .dchip.all[aria-pressed="true"]{border-style:solid;border-color:var(--label)}
 
+/* ── 가게 프로필 사진 칩 레일 (기존 미니앱 .chip-shop 이식) ───── */
+.shoprail{max-width:1080px;margin:0 auto;border-bottom:.5px solid var(--hair)}
+.shops{
+  display:flex;gap:12px;overflow-x:auto;padding:11px 16px 6px;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.shops::-webkit-scrollbar{display:none}
+.chip-shop{
+  flex:0 0 auto;width:64px;display:flex;flex-direction:column;align-items:center;gap:5px;
+  transition:opacity .16s ease,transform .1s ease;
+}
+.chip-shop:active{transform:scale(.97)}
+.avw{
+  position:relative;display:block;width:50px;height:50px;border-radius:50%;
+  padding:2px;background:var(--hair);
+  transition:box-shadow .18s ease;
+}
+.chip-shop.taobao .avw{background:var(--tb)}
+.chip-shop.weidian .avw{background:var(--wd)}
+.chip-shop .av{
+  width:100%;height:100%;border-radius:50%;object-fit:cover;
+  border:2px solid var(--bg);background:var(--fill);display:block;
+}
+.chip-shop .nm{
+  font-size:10px;font-weight:550;letter-spacing:-.02em;color:var(--label-2);
+  max-width:64px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;
+}
+.chip-shop[aria-pressed="true"] .avw{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--label)}
+.chip-shop[aria-pressed="true"] .nm{color:var(--label);font-weight:700}
+.chip-shop.off{opacity:.36}
+.chip-shop.off[aria-pressed="true"]{opacity:1}
+.chip-shop.all .avw{
+  background:none;border:1px dashed var(--label-3);
+  display:grid;place-items:center;padding:0;
+}
+.chip-shop.all .avw svg{width:21px;height:21px;fill:none;stroke:var(--label-2);stroke-width:1.7}
+.chip-shop.all[aria-pressed="true"] .avw{border-style:dashed;border-color:var(--label);box-shadow:none;
+  background:var(--fill)}
+.chip-shop.all[aria-pressed="true"] .avw svg{stroke:var(--label)}
+/* 프로필 사진이 없는 가게 — 가게명 첫 글자 이니셜 폴백 */
+.chip-shop .av.ph-av,.shop-head .av.ph-av{
+  display:grid;place-items:center;line-height:1;font-weight:700;letter-spacing:0;
+  color:var(--label-2);background:var(--fill);text-align:center;
+}
+.chip-shop .av.ph-av{font-size:19px}
+.shop-head .av.ph-av{font-size:13px}
+
 /* ── 가게 선택 + 결과 수 바 ─────────────────────────── */
 .bar{
   display:flex;align-items:center;gap:10px;max-width:1080px;margin:0 auto;
@@ -246,6 +293,12 @@ main{padding:2px 16px 0;max-width:1080px;margin:0 auto}
 
 .shop{padding:14px 0 4px}
 .shop-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.av-ring{padding:2px;border-radius:50%;flex:0 0 auto;background:var(--tb);display:block}
+.shop[data-plat="weidian"] .av-ring{background:var(--wd)}
+.shop-head .av{
+  width:34px;height:34px;border-radius:50%;object-fit:cover;
+  border:2px solid var(--bg);background:var(--fill);display:block;
+}
 .who{display:flex;align-items:center;gap:6px;min-width:0;flex:1}
 .who h3{
   margin:0;font-size:15px;font-weight:650;letter-spacing:-.024em;
@@ -394,7 +447,7 @@ footer b{color:var(--label-2);font-weight:600}
 </div>
 </main>
 <div class="dock" id="dock"><div class="dock-in"><div class="seg" id="segPlat" role="group" aria-label="플랫폼"><button class="segbtn" type="button" data-plat="all" aria-pressed="true">전체 <em>1,040</em></button><button class="segbtn" type="button" data-plat="taobao" aria-pressed="false"><span class="sdot tb"></span>타오바오 <em>831</em></button><button class="segbtn" type="button" data-plat="weidian" aria-pressed="false"><span class="sdot wd"></span>웨이디안 <em>209</em></button></div><div class="seg" id="segKind" role="group" aria-label="구분"><button class="segbtn" type="button" data-kind="all" aria-pressed="true">전체 <em>1,040</em></button><button class="segbtn" type="button" data-kind="new" aria-pressed="false"><span class="sdot nw"></span>신상 <em>925</em></button><button class="segbtn" type="button" data-kind="up" aria-pressed="false"><span class="sdot up"></span>출시예정 <em>115</em></button></div><div class="rail" id="rail" role="group" aria-label="날짜"><button class="dchip all" type="button" data-day="all" aria-pressed="true"><b>전체</b><span>1,040점</span></button><button class="dchip" type="button" data-day="2026-12-26" aria-pressed="true"><b>12/26</b><span>오늘 · 39</span></button><button class="dchip" type="button" data-day="2026-12-25" aria-pressed="false"><b>12/25</b><span>92점</span></button><button class="dchip" type="button" data-day="2026-12-24" aria-pressed="false"><b>12/24</b><span>105점</span></button><button class="dchip" type="button" data-day="2026-12-23" aria-pressed="false"><b>12/23</b><span>63점</span></button><button class="dchip" type="button" data-day="2026-12-22" aria-pressed="false"><b>12/22</b><span>135점</span></button><button class="dchip" type="button" data-day="2026-12-21" aria-pressed="false"><b>12/21</b><span>82점</span></button><button class="dchip" type="button" data-day="2026-12-20" aria-pressed="false"><b>12/20</b><span>89점</span></button><button class="dchip" type="button" data-day="2026-12-19" aria-pressed="false"><b>12/19</b><span>75점</span></button><button class="dchip" type="button" data-day="2026-12-18" aria-pressed="false"><b>12/18</b><span>71점</span></button><button class="dchip" type="button" data-day="2026-12-17" aria-pressed="false"><b>12/17</b><span>59점</span></button><button class="dchip" type="button" data-day="2026-12-16" aria-pressed="false"><b>12/16</b><span>32점</span></button><button class="dchip" type="button" data-day="2026-12-15" aria-pressed="false"><b>12/15</b><span>85점</span></button><button class="dchip" type="button" data-day="2026-12-14" aria-pressed="false"><b>12/14</b><span>42점</span></button><button class="dchip" type="button" data-day="2026-12-13" aria-pressed="false"><b>12/13</b><span>25점</span></button><button class="dchip" type="button" data-day="2026-12-12" aria-pressed="false"><b>12/12</b><span>25점</span></button><button class="dchip" type="button" data-day="2026-12-11" aria-pressed="false"><b>12/11</b><span>40점</span></button><button class="dchip" type="button" data-day="2026-12-10" aria-pressed="false"><b>12/10</b><span>21점</span></button><button class="dchip" type="button" data-day="2026-12-09" aria-pressed="false"><b>12/09</b><span>51점</span></button><button class="dchip" type="button" data-day="2026-12-08" aria-pressed="false"><b>12/08</b><span>55점</span></button></div></div></div>
-<div class="bar" id="bar">
+<div class="shoprail"><div class="shops" id="shops" role="group" aria-label="가게"><button class="chip-shop all" type="button" data-shop="all" aria-pressed="true"><span class="avw"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2.2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2.2"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="2.2"/><rect x="13" y="13" width="7.5" height="7.5" rx="2.2"/></svg></span><span class="nm">전체</span></button><button class="chip-shop taobao" type="button" data-shop="taobao|大柠檬高端女装" data-plat="taobao" aria-pressed="false" title="大柠檬高端女装"><span class="avw"><img class="av" src="img/av_26b8c14cfb.webp" alt="" decoding="async"></span><span class="nm">大柠檬高端女装</span></button><button class="chip-shop taobao" type="button" data-shop="taobao|圈粉衣橱" data-plat="taobao" aria-pressed="false" title="圈粉衣橱"><span class="avw"><img class="av" src="img/av_8b8e597bdc.webp" alt="" decoding="async"></span><span class="nm">圈粉衣橱</span></button><button class="chip-shop taobao" type="button" data-shop="taobao|BOBO韩国高端服装店" data-plat="taobao" aria-pressed="false" title="BOBO韩国高端服装店"><span class="avw"><img class="av" src="img/av_0b7ff2d115.webp" alt="" decoding="async"></span><span class="nm">BOBO韩国高端服装店</span></button><button class="chip-shop taobao" type="button" data-shop="taobao|疯猫CINDER" data-plat="taobao" aria-pressed="false" title="疯猫CINDER"><span class="avw"><span class="av ph-av" aria-hidden="true">疯</span></span><span class="nm">疯猫CINDER</span></button><button class="chip-shop taobao" type="button" data-shop="taobao|希恩服饰工厂批发1号店" data-plat="taobao" aria-pressed="false" title="希恩服饰工厂批发1号店"><span class="avw"><img class="av" src="img/av_3a69711aaa.webp" alt="" decoding="async"></span><span class="nm">希恩服饰工厂批发1号店</span></button><button class="chip-shop taobao" type="button" data-shop="taobao|大莱好物" data-plat="taobao" aria-pressed="false" title="大莱好物"><span class="avw"><img class="av" src="img/av_d607a646cf.webp" alt="" decoding="async"></span><span class="nm">大莱好物</span></button><button class="chip-shop taobao" type="button" data-shop="taobao|咪咪发发mimifafa" data-plat="taobao" aria-pressed="false" title="咪咪发发mimifafa"><span class="avw"><img class="av" src="img/av_c51ee80567.webp" alt="" decoding="async"></span><span class="nm">咪咪发发mimifafa</span></button><button class="chip-shop taobao" type="button" data-shop="taobao|小她的裙摆" data-plat="taobao" aria-pressed="false" title="小她的裙摆"><span class="avw"><img class="av" src="img/av_9f585fd2bc.webp" alt="" decoding="async"></span><span class="nm">小她的裙摆</span></button><button class="chip-shop taobao" type="button" data-shop="taobao|紫岸兰汀" data-plat="taobao" aria-pressed="false" title="紫岸兰汀"><span class="avw"><img class="av" src="img/av_368c417f67.webp" alt="" decoding="async"></span><span class="nm">紫岸兰汀</span></button><button class="chip-shop taobao" type="button" data-shop="taobao|一恋优品韩国原单女装" data-plat="taobao" aria-pressed="false" title="一恋优品韩国原单女装"><span class="avw"><img class="av" src="img/av_5804164dd7.webp" alt="" decoding="async"></span><span class="nm">一恋优品韩国原单女装</span></button><button class="chip-shop weidian" type="button" data-shop="weidian|原单集合" data-plat="weidian" aria-pressed="false" title="原单集合"><span class="avw"><img class="av" src="img/av_66a2cadb9f.webp" alt="" decoding="async"></span><span class="nm">原单集合</span></button><button class="chip-shop weidian" type="button" data-shop="weidian|卓家服饰集合店" data-plat="weidian" aria-pressed="false" title="卓家服饰集合店"><span class="avw"><img class="av" src="img/av_a8b06212b9.webp" alt="" decoding="async"></span><span class="nm">卓家服饰集合店</span></button><button class="chip-shop weidian" type="button" data-shop="weidian|简屋X-shop 2件包邮" data-plat="weidian" aria-pressed="false" title="简屋X-shop 2件包邮"><span class="avw"><img class="av" src="img/av_91d512b4c6.webp" alt="" decoding="async"></span><span class="nm">简屋X-shop 2件包邮</span></button><button class="chip-shop weidian" type="button" data-shop="weidian|暗河外贸" data-plat="weidian" aria-pressed="false" title="暗河外贸"><span class="avw"><img class="av" src="img/av_a2bb5dc486.webp" alt="" decoding="async"></span><span class="nm">暗河外贸</span></button><button class="chip-shop taobao" type="button" data-shop="taobao|阿伟服饰韩国女装" data-plat="taobao" aria-pressed="false" title="阿伟服饰韩国女装"><span class="avw"><img class="av" src="img/av_dbaf23a626.webp" alt="" decoding="async"></span><span class="nm">阿伟服饰韩国女装</span></button><button class="chip-shop taobao" type="button" data-shop="taobao|卓尔的天堂" data-plat="taobao" aria-pressed="false" title="卓尔的天堂"><span class="avw"><img class="av" src="img/av_556c8fa21b.webp" alt="" decoding="async"></span><span class="nm">卓尔的天堂</span></button><button class="chip-shop taobao" type="button" data-shop="taobao|织女在东莞小众外贸" data-plat="taobao" aria-pressed="false" title="织女在东莞小众外贸"><span class="avw"><img class="av" src="img/av_ac7d87bbce.webp" alt="" decoding="async"></span><span class="nm">织女在东莞小众外贸</span></button><button class="chip-shop taobao" type="button" data-shop="taobao|梦达の店（原单批发）" data-plat="taobao" aria-pressed="false" title="梦达の店（原单批发）"><span class="avw"><img class="av" src="img/av_0b95a43509.webp" alt="" decoding="async"></span><span class="nm">梦达の店（原单批发）</span></button><button class="chip-shop weidian" type="button" data-shop="weidian|SHOWROOM" data-plat="weidian" aria-pressed="false" title="SHOWROOM"><span class="avw"><img class="av" src="img/av_1a7bd3e308.webp" alt="" decoding="async"></span><span class="nm">SHOWROOM</span></button><button class="chip-shop taobao" type="button" data-shop="taobao|小鱼的铺子日韩女装" data-plat="taobao" aria-pressed="false" title="小鱼的铺子日韩女装"><span class="avw"><img class="av" src="img/av_62510112bf.webp" alt="" decoding="async"></span><span class="nm">小鱼的铺子日韩女装</span></button><button class="chip-shop taobao" type="button" data-shop="taobao|简屋Xshop 老店 千款挑选联系我" data-plat="taobao" aria-pressed="false" title="简屋Xshop 老店 千款挑选联系我"><span class="avw"><img class="av" src="img/av_72d167d502.webp" alt="" decoding="async"></span><span class="nm">简屋Xshop 老店 千款挑选联系我</span></button><button class="chip-shop taobao" type="button" data-shop="taobao|McLimited 20年老店" data-plat="taobao" aria-pressed="false" title="McLimited 20年老店"><span class="avw"><img class="av" src="img/av_d6565810bc.webp" alt="" decoding="async"></span><span class="nm">McLimited 20年老店</span></button><button class="chip-shop taobao" type="button" data-shop="taobao|沈姐韩国原单女装" data-plat="taobao" aria-pressed="false" title="沈姐韩国原单女装"><span class="avw"><img class="av" src="img/av_93a9a502a5.webp" alt="" decoding="async"></span><span class="nm">沈姐韩国原单女装</span></button><button class="chip-shop weidian" type="button" data-shop="weidian|简屋二店 26秋冬更新" data-plat="weidian" aria-pressed="false" title="简屋二店 26秋冬更新"><span class="avw"><img class="av" src="img/av_603cdb22d1.webp" alt="" decoding="async"></span><span class="nm">简屋二店 26秋冬更新</span></button><button class="chip-shop taobao" type="button" data-shop="taobao|赞恩先生时尚男装 Mr Zane" data-plat="taobao" aria-pressed="false" title="赞恩先生时尚男装 Mr Zane"><span class="avw"><img class="av" src="img/av_f147a3a18d.webp" alt="" decoding="async"></span><span class="nm">赞恩先生时尚男装 Mr Zane</span></button><button class="chip-shop taobao" type="button" data-shop="taobao|老唐外贸" data-plat="taobao" aria-pressed="false" title="老唐外贸"><span class="avw"><img class="av" src="img/av_9e74257ade.webp" alt="" decoding="async"></span><span class="nm">老唐外贸</span></button><button class="chip-shop taobao" type="button" data-shop="taobao|小韩一" data-plat="taobao" aria-pressed="false" title="小韩一"><span class="avw"><img class="av" src="img/av_16e99b46f4.webp" alt="" decoding="async"></span><span class="nm">小韩一</span></button><button class="chip-shop taobao" type="button" data-shop="taobao|大金家自制" data-plat="taobao" aria-pressed="false" title="大金家自制"><span class="avw"><img class="av" src="img/av_0f57ffe178.webp" alt="" decoding="async"></span><span class="nm">大金家自制</span></button><button class="chip-shop taobao" type="button" data-shop="taobao|海星儿贝贝" data-plat="taobao" aria-pressed="false" title="海星儿贝贝"><span class="avw"><img class="av" src="img/av_97eae92df2.webp" alt="" decoding="async"></span><span class="nm">海星儿贝贝</span></button><button class="chip-shop taobao" type="button" data-shop="taobao|多格呀" data-plat="taobao" aria-pressed="false" title="多格呀"><span class="avw"><img class="av" src="img/av_7b08ba0612.webp" alt="" decoding="async"></span><span class="nm">多格呀</span></button><button class="chip-shop taobao" type="button" data-shop="taobao|诺小拉的店" data-plat="taobao" aria-pressed="false" title="诺小拉的店"><span class="avw"><img class="av" src="img/av_d805adef2d.webp" alt="" decoding="async"></span><span class="nm">诺小拉的店</span></button><button class="chip-shop taobao" type="button" data-shop="taobao|简屋Uni 秋冬上新店" data-plat="taobao" aria-pressed="false" title="简屋Uni 秋冬上新店"><span class="avw"><span class="av ph-av" aria-hidden="true">简</span></span><span class="nm">简屋Uni 秋冬上新店</span></button><button class="chip-shop weidian" type="button" data-shop="weidian|咪咪发发mimifafa" data-plat="weidian" aria-pressed="false" title="咪咪发发mimifafa"><span class="avw"><img class="av" src="img/av_3b06266b6e.webp" alt="" decoding="async"></span><span class="nm">咪咪发发mimifafa</span></button><button class="chip-shop taobao" type="button" data-shop="taobao|紫岸霓裳" data-plat="taobao" aria-pressed="false" title="紫岸霓裳"><span class="avw"><img class="av" src="img/av_414db4c5aa.webp" alt="" decoding="async"></span><span class="nm">紫岸霓裳</span></button></div></div><div class="bar" id="bar">
   <label class="shopsel"><span class="lbl">가게</span><span class="selwrap"><select id="shopSel" aria-label="가게 필터"><option value="all">모든 가게 · 34곳</option><optgroup label="타오바오 (27곳)"><option value="taobao|大柠檬高端女装">大柠檬高端女装 (187)</option><option value="taobao|圈粉衣橱">圈粉衣橱 (32)</option><option value="taobao|BOBO韩国高端服装店">BOBO韩国高端服装店 (99)</option><option value="taobao|疯猫CINDER">疯猫CINDER (21)</option><option value="taobao|希恩服饰工厂批发1号店">希恩服饰工厂批发1号店 (28)</option><option value="taobao|大莱好物">大莱好物 (8)</option><option value="taobao|咪咪发发mimifafa">咪咪发发mimifafa (43)</option><option value="taobao|小她的裙摆">小她的裙摆 (93)</option><option value="taobao|紫岸兰汀">紫岸兰汀 (28)</option><option value="taobao|一恋优品韩国原单女装">一恋优品韩国原单女装 (6)</option><option value="taobao|阿伟服饰韩国女装">阿伟服饰韩国女装 (52)</option><option value="taobao|卓尔的天堂">卓尔的天堂 (44)</option><option value="taobao|织女在东莞小众外贸">织女在东莞小众外贸 (10)</option><option value="taobao|梦达の店（原单批发）">梦达の店（原单批发） (21)</option><option value="taobao|小鱼的铺子日韩女装">小鱼的铺子日韩女装 (27)</option><option value="taobao|简屋Xshop 老店 千款挑选联系我">简屋Xshop 老店 千款挑选联系我 (1)</option><option value="taobao|McLimited 20年老店">McLimited 20年老店 (3)</option><option value="taobao|沈姐韩国原单女装">沈姐韩国原单女装 (15)</option><option value="taobao|赞恩先生时尚男装 Mr Zane">赞恩先生时尚男装 Mr Zane (4)</option><option value="taobao|老唐外贸">老唐外贸 (1)</option><option value="taobao|小韩一">小韩一 (1)</option><option value="taobao|大金家自制">大金家自制 (15)</option><option value="taobao|海星儿贝贝">海星儿贝贝 (1)</option><option value="taobao|多格呀">多格呀 (74)</option><option value="taobao|诺小拉的店">诺小拉的店 (9)</option><option value="taobao|简屋Uni 秋冬上新店">简屋Uni 秋冬上新店 (3)</option><option value="taobao|紫岸霓裳">紫岸霓裳 (5)</option></optgroup><optgroup label="웨이디안 (7곳)"><option value="weidian|原单集合">原单集合 (3)</option><option value="weidian|卓家服饰集合店">卓家服饰集合店 (25)</option><option value="weidian|简屋X-shop 2件包邮">简屋X-shop 2件包邮 (147)</option><option value="weidian|暗河外贸">暗河外贸 (2)</option><option value="weidian|SHOWROOM">SHOWROOM (2)</option><option value="weidian|简屋二店 26秋冬更新">简屋二店 26秋冬更新 (15)</option><option value="weidian|咪咪发发mimifafa">咪咪发发mimifafa (15)</option></optgroup></select></span></label>
   <span class="res" id="res" aria-live="polite">전체 1,040점</span>
 </div>
@@ -408,6 +461,7 @@ footer b{color:var(--label-2);font-weight:600}
   </header>
 <section class="shop" data-plat="taobao" data-shop-sid="taobao|大柠檬高端女装" data-total="187">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_26b8c14cfb.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>大柠檬高端女装</h3><span class="plat-pill taobao">타오바오</span></div>
     <span class="cnt" data-total="187">187점</span>
   </header>
@@ -603,6 +657,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="taobao" data-shop-sid="taobao|圈粉衣橱" data-total="32">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_8b8e597bdc.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>圈粉衣橱</h3><span class="plat-pill taobao">타오바오</span></div>
     <span class="cnt" data-total="32">32점</span>
   </header>
@@ -643,6 +698,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="taobao" data-shop-sid="taobao|BOBO韩国高端服装店" data-total="99">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_0b7ff2d115.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>BOBO韩国高端服装店</h3><span class="plat-pill taobao">타오바오</span></div>
     <span class="cnt" data-total="99">99점</span>
   </header>
@@ -750,6 +806,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="taobao" data-shop-sid="taobao|疯猫CINDER" data-total="21">
   <header class="shop-head">
+    <span class="av-ring"><span class="av ph-av" aria-hidden="true">疯</span></span>
     <div class="who"><h3>疯猫CINDER</h3><span class="plat-pill taobao">타오바오</span></div>
     <span class="cnt" data-total="21">21점</span>
   </header>
@@ -779,6 +836,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="taobao" data-shop-sid="taobao|希恩服饰工厂批发1号店" data-total="28">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_3a69711aaa.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>希恩服饰工厂批发1号店</h3><span class="plat-pill taobao">타오바오</span></div>
     <span class="cnt" data-total="28">28점</span>
   </header>
@@ -815,6 +873,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="taobao" data-shop-sid="taobao|大莱好物" data-total="8">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_d607a646cf.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>大莱好物</h3><span class="plat-pill taobao">타오바오</span></div>
     <span class="cnt" data-total="8">8점</span>
   </header>
@@ -831,6 +890,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="taobao" data-shop-sid="taobao|咪咪发发mimifafa" data-total="43">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_c51ee80567.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>咪咪发发mimifafa</h3><span class="plat-pill taobao">타오바오</span></div>
     <span class="cnt" data-total="43">43점</span>
   </header>
@@ -882,6 +942,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="taobao" data-shop-sid="taobao|小她的裙摆" data-total="93">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_9f585fd2bc.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>小她的裙摆</h3><span class="plat-pill taobao">타오바오</span></div>
     <span class="cnt" data-total="93">93점</span>
   </header>
@@ -983,6 +1044,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="taobao" data-shop-sid="taobao|紫岸兰汀" data-total="28">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_368c417f67.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>紫岸兰汀</h3><span class="plat-pill taobao">타오바오</span></div>
     <span class="cnt" data-total="28">28점</span>
   </header>
@@ -1019,6 +1081,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="taobao" data-shop-sid="taobao|一恋优品韩国原单女装" data-total="6">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_5804164dd7.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>一恋优品韩国原单女装</h3><span class="plat-pill taobao">타오바오</span></div>
     <span class="cnt" data-total="6">6점</span>
   </header>
@@ -1033,6 +1096,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="taobao" data-shop-sid="taobao|阿伟服饰韩国女装" data-total="52">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_dbaf23a626.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>阿伟服饰韩国女装</h3><span class="plat-pill taobao">타오바오</span></div>
     <span class="cnt" data-total="52">52점</span>
   </header>
@@ -1093,6 +1157,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="taobao" data-shop-sid="taobao|卓尔的天堂" data-total="44">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_556c8fa21b.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>卓尔的天堂</h3><span class="plat-pill taobao">타오바오</span></div>
     <span class="cnt" data-total="44">44점</span>
   </header>
@@ -1145,6 +1210,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="taobao" data-shop-sid="taobao|织女在东莞小众外贸" data-total="10">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_ac7d87bbce.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>织女在东莞小众外贸</h3><span class="plat-pill taobao">타오바오</span></div>
     <span class="cnt" data-total="10">10점</span>
   </header>
@@ -1163,6 +1229,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="taobao" data-shop-sid="taobao|梦达の店（原单批发）" data-total="21">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_0b95a43509.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>梦达の店（原单批发）</h3><span class="plat-pill taobao">타오바오</span></div>
     <span class="cnt" data-total="21">21점</span>
   </header>
@@ -1192,6 +1259,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="taobao" data-shop-sid="taobao|小鱼的铺子日韩女装" data-total="27">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_62510112bf.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>小鱼的铺子日韩女装</h3><span class="plat-pill taobao">타오바오</span></div>
     <span class="cnt" data-total="27">27점</span>
   </header>
@@ -1227,6 +1295,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="taobao" data-shop-sid="taobao|简屋Xshop 老店 千款挑选联系我" data-total="1">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_72d167d502.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>简屋Xshop 老店 千款挑选联系我</h3><span class="plat-pill taobao">타오바오</span></div>
     <span class="cnt" data-total="1">1점</span>
   </header>
@@ -1236,6 +1305,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="taobao" data-shop-sid="taobao|McLimited 20年老店" data-total="3">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_d6565810bc.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>McLimited 20年老店</h3><span class="plat-pill taobao">타오바오</span></div>
     <span class="cnt" data-total="3">3점</span>
   </header>
@@ -1247,6 +1317,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="taobao" data-shop-sid="taobao|沈姐韩国原单女装" data-total="15">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_93a9a502a5.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>沈姐韩国原单女装</h3><span class="plat-pill taobao">타오바오</span></div>
     <span class="cnt" data-total="15">15점</span>
   </header>
@@ -1270,6 +1341,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="taobao" data-shop-sid="taobao|赞恩先生时尚男装 Mr Zane" data-total="4">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_f147a3a18d.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>赞恩先生时尚男装 Mr Zane</h3><span class="plat-pill taobao">타오바오</span></div>
     <span class="cnt" data-total="4">4점</span>
   </header>
@@ -1282,6 +1354,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="taobao" data-shop-sid="taobao|老唐外贸" data-total="1">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_9e74257ade.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>老唐外贸</h3><span class="plat-pill taobao">타오바오</span></div>
     <span class="cnt" data-total="1">1점</span>
   </header>
@@ -1291,6 +1364,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="taobao" data-shop-sid="taobao|小韩一" data-total="1">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_16e99b46f4.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>小韩一</h3><span class="plat-pill taobao">타오바오</span></div>
     <span class="cnt" data-total="1">1점</span>
   </header>
@@ -1300,6 +1374,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="taobao" data-shop-sid="taobao|大金家自制" data-total="15">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_0f57ffe178.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>大金家自制</h3><span class="plat-pill taobao">타오바오</span></div>
     <span class="cnt" data-total="15">15점</span>
   </header>
@@ -1323,6 +1398,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="taobao" data-shop-sid="taobao|海星儿贝贝" data-total="1">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_97eae92df2.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>海星儿贝贝</h3><span class="plat-pill taobao">타오바오</span></div>
     <span class="cnt" data-total="1">1점</span>
   </header>
@@ -1332,6 +1408,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="taobao" data-shop-sid="taobao|多格呀" data-total="74">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_7b08ba0612.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>多格呀</h3><span class="plat-pill taobao">타오바오</span></div>
     <span class="cnt" data-total="74">74점</span>
   </header>
@@ -1414,6 +1491,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="taobao" data-shop-sid="taobao|诺小拉的店" data-total="9">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_d805adef2d.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>诺小拉的店</h3><span class="plat-pill taobao">타오바오</span></div>
     <span class="cnt" data-total="9">9점</span>
   </header>
@@ -1431,6 +1509,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="taobao" data-shop-sid="taobao|简屋Uni 秋冬上新店" data-total="3">
   <header class="shop-head">
+    <span class="av-ring"><span class="av ph-av" aria-hidden="true">简</span></span>
     <div class="who"><h3>简屋Uni 秋冬上新店</h3><span class="plat-pill taobao">타오바오</span></div>
     <span class="cnt" data-total="3">3점</span>
   </header>
@@ -1442,6 +1521,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="taobao" data-shop-sid="taobao|紫岸霓裳" data-total="5">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_414db4c5aa.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>紫岸霓裳</h3><span class="plat-pill taobao">타오바오</span></div>
     <span class="cnt" data-total="5">5점</span>
   </header>
@@ -1462,6 +1542,7 @@ footer b{color:var(--label-2);font-weight:600}
   </header>
 <section class="shop" data-plat="weidian" data-shop-sid="weidian|原单集合" data-total="3">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_66a2cadb9f.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>原单集合</h3><span class="plat-pill weidian">웨이디안</span></div>
     <span class="cnt" data-total="3">3점</span>
   </header>
@@ -1473,6 +1554,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="weidian" data-shop-sid="weidian|卓家服饰集合店" data-total="25">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_a8b06212b9.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>卓家服饰集合店</h3><span class="plat-pill weidian">웨이디안</span></div>
     <span class="cnt" data-total="25">25점</span>
   </header>
@@ -1506,6 +1588,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="weidian" data-shop-sid="weidian|简屋X-shop 2件包邮" data-total="147">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_91d512b4c6.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>简屋X-shop 2件包邮</h3><span class="plat-pill weidian">웨이디안</span></div>
     <span class="cnt" data-total="147">147점</span>
   </header>
@@ -1661,6 +1744,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="weidian" data-shop-sid="weidian|暗河外贸" data-total="2">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_a2bb5dc486.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>暗河外贸</h3><span class="plat-pill weidian">웨이디안</span></div>
     <span class="cnt" data-total="2">2점</span>
   </header>
@@ -1671,6 +1755,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="weidian" data-shop-sid="weidian|SHOWROOM" data-total="2">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_1a7bd3e308.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>SHOWROOM</h3><span class="plat-pill weidian">웨이디안</span></div>
     <span class="cnt" data-total="2">2점</span>
   </header>
@@ -1681,6 +1766,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="weidian" data-shop-sid="weidian|简屋二店 26秋冬更新" data-total="15">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_603cdb22d1.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>简屋二店 26秋冬更新</h3><span class="plat-pill weidian">웨이디안</span></div>
     <span class="cnt" data-total="15">15점</span>
   </header>
@@ -1704,6 +1790,7 @@ footer b{color:var(--label-2);font-weight:600}
 </section>
 <section class="shop" data-plat="weidian" data-shop-sid="weidian|咪咪发发mimifafa" data-total="15">
   <header class="shop-head">
+    <span class="av-ring"><img class="av" src="img/av_3b06266b6e.webp" alt="" loading="lazy" decoding="async"></span>
     <div class="who"><h3>咪咪发发mimifafa</h3><span class="plat-pill weidian">웨이디안</span></div>
     <span class="cnt" data-total="15">15점</span>
   </header>
@@ -1741,6 +1828,8 @@ footer b{color:var(--label-2);font-weight:600}
   var shops = Array.prototype.slice.call(document.querySelectorAll('.shop'));
   var zones = Array.prototype.slice.call(document.querySelectorAll('.zone'));
   var chips = Array.prototype.slice.call(document.querySelectorAll('.dchip'));
+  var shopChips = Array.prototype.slice.call(document.querySelectorAll('.chip-shop'));
+  var shopRail = document.getElementById('shops');
   var rail = document.getElementById('rail');
   var platBtns = Array.prototype.slice.call(document.querySelectorAll('#segPlat .segbtn'));
   var kindBtns = Array.prototype.slice.call(document.querySelectorAll('#segKind .segbtn'));
@@ -1776,18 +1865,21 @@ footer b{color:var(--label-2);font-weight:600}
     var toks = state.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
     var shown = 0;
     var shopVis = {};
+    var shopOther = {};
     for (var i = 0; i < cards.length; i++){
-      var c = cards[i], ok = true;
-      if (state.date !== 'all' && !hasTok(c.dataset.days, state.date)) ok = false;
-      else if (state.plat !== 'all' && c.dataset.plat !== state.plat) ok = false;
-      else if (state.kind !== 'all' && kindOf(c) !== state.kind) ok = false;
-      else if (state.shop !== 'all' && c.dataset.shop !== state.shop) ok = false;
+      var c = cards[i], base = true;
+      if (state.date !== 'all' && !hasTok(c.dataset.days, state.date)) base = false;
+      else if (state.plat !== 'all' && c.dataset.plat !== state.plat) base = false;
+      else if (state.kind !== 'all' && kindOf(c) !== state.kind) base = false;
       else if (toks.length){
         var k = c.dataset.k;
         for (var t = 0; t < toks.length; t++){
-          if (k.indexOf(toks[t]) < 0){ ok = false; break; }
+          if (k.indexOf(toks[t]) < 0){ base = false; break; }
         }
       }
+      // 가게 필터를 제외한 조건에서의 가게별 건수 (칩 반투명 표시용)
+      if (base) shopOther[c.dataset.shop] = (shopOther[c.dataset.shop] || 0) + 1;
+      var ok = base && (state.shop === 'all' || c.dataset.shop === state.shop);
       c.hidden = !ok;
       if (ok){
         shown++;
@@ -1813,6 +1905,12 @@ footer b{color:var(--label-2);font-weight:600}
       var zn = zones[z];
       zn.hidden = zn.querySelector('.shop:not([hidden])') === null;
     }
+    // 가게 칩: 현재 날짜·플랫폼·구분·검색에서 0건인 가게는 반투명
+    for (var sc = 0; sc < shopChips.length; sc++){
+      var cb = shopChips[sc], csid = cb.dataset.shop;
+      if (csid === 'all') continue;
+      cb.classList.toggle('off', (shopOther[csid] || 0) === 0);
+    }
     empty.classList.toggle('show', shown === 0);
     res.textContent = (shown === cards.length)
       ? ('전체 ' + fmt(cards.length) + '점')
@@ -1826,10 +1924,18 @@ footer b{color:var(--label-2);font-weight:600}
       platBtns[p].setAttribute('aria-pressed', platBtns[p].dataset.plat === state.plat ? 'true' : 'false');
     for (var k = 0; k < kindBtns.length; k++)
       kindBtns[k].setAttribute('aria-pressed', kindBtns[k].dataset.kind === state.kind ? 'true' : 'false');
+    for (var sc = 0; sc < shopChips.length; sc++)
+      shopChips[sc].setAttribute('aria-pressed', shopChips[sc].dataset.shop === state.shop ? 'true' : 'false');
+    if (shopSel) shopSel.value = state.shop;
     var active = document.querySelector('.dchip[aria-pressed="true"]');
     if (active && rail){
       var l = active.offsetLeft - rail.clientWidth / 2 + active.clientWidth / 2;
       rail.scrollLeft = Math.max(0, l);
+    }
+    var activeShop = document.querySelector('.chip-shop[aria-pressed="true"]');
+    if (activeShop && shopRail){
+      var cr = activeShop.getBoundingClientRect(), rr = shopRail.getBoundingClientRect();
+      shopRail.scrollLeft += (cr.left - rr.left) - (rr.width - cr.width) / 2;
     }
   }
 
@@ -1865,10 +1971,18 @@ footer b{color:var(--label-2);font-weight:600}
       state.kind = this.dataset.kind; syncUI(); apply(); scrollToResults();
     });
   });
+  // 가게 프로필 사진 칩
+  for (var sg = 0; sg < shopChips.length; sg++){
+    shopChips[sg].addEventListener('click', function(){
+      var sid = this.dataset.shop;
+      state.shop = (sid === 'all' || state.shop === sid) ? 'all' : sid;
+      syncUI(); apply(); scrollToResults();
+    });
+  }
   // 가게 선택
   if (shopSel){
     shopSel.addEventListener('change', function(){
-      state.shop = this.value; apply(); scrollToResults();
+      state.shop = this.value; syncUI(); apply(); scrollToResults();
     });
   }
   // 검색
