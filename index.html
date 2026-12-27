@@ -1813,18 +1813,42 @@ footer b{color:var(--label-2);font-weight:600}
   var bar = document.getElementById('bar');
   var nav = document.getElementById('nav');
   var dock = document.getElementById('dock');
-  var state = {date:'all', plat:'all', kind:'all', shop:'all', q:''};
+  var state = {date:null, plat:'all', kind:'all', shop:'all', q:''};
   var searchTimer = null;
 
   function fmt(n){ try { return n.toLocaleString('ko-KR'); } catch(e){ return String(n); } }
   function hasTok(list, v){ return (' ' + (list || '') + ' ').indexOf(' ' + v + ' ') > -1; }
 
+  // 한국 시간(KST) 기준 오늘 날짜 YYYY-MM-DD
+  function todayKst(){
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', {timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(new Date());
+      var y = '', mo = '', da = '';
+      for (var i = 0; i < parts.length; i++){
+        if (parts[i].type === 'year') y = parts[i].value;
+        else if (parts[i].type === 'month') mo = parts[i].value;
+        else if (parts[i].type === 'day') da = parts[i].value;
+      }
+      if (y && mo && da) return y + '-' + mo + '-' + da;
+    } catch(e){}
+    var t = new Date(Date.now() + 9 * 3600 * 1000);
+    return t.getUTCFullYear() + '-' + ('0' + (t.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + t.getUTCDate()).slice(-2);
+  }
+
+  // 기본 날짜 = KST 오늘(날짜 목록에 있을 때), 없으면(19:00 수집 전 등) 가장 최근 날짜
+  function defaultDate(){
+    if (!DATES.length) return 'all';
+    var t = todayKst();
+    if (t && DATES.indexOf(t) > -1) return t;
+    return DATES[0];
+  }
+
   function dateFromHash(){
     var m = location.hash.match(/date=([0-9]{4}-[0-9]{2}-[0-9]{2}|all)/);
-    if (m) { if (m[1] === 'all' || DATES.indexOf(m[1]) > -1) return m[1]; return 'all'; }
+    if (m) { if (m[1] === 'all' || DATES.indexOf(m[1]) > -1) return m[1]; return defaultDate(); }
     m = location.hash.match(/^#([0-9]{4}-[0-9]{2}-[0-9]{2})$/);
     if (m && DATES.indexOf(m[1]) > -1) return m[1];
-    return 'all';
+    return defaultDate();
   }
 
   function kindOf(c){
@@ -1985,6 +2009,7 @@ footer b{color:var(--label-2);font-weight:600}
   function onScroll(){ nav.classList.toggle('show', window.scrollY > 8); }
   window.addEventListener('scroll', onScroll, {passive: true});
 
+  // 첫 진입 기본 날짜: 해시(#date=...)가 없으면 KST 오늘 → 없으면 가장 최근 날짜
   state.date = dateFromHash();
   syncUI();
   apply();
