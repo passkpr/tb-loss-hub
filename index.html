@@ -300,11 +300,13 @@ main{padding:2px 16px 0;max-width:1080px;margin:0 auto}
 @media (min-width:980px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}}
 
 .card{
-  position:relative;display:flex;flex-direction:column;min-width:0;
+  position:relative;display:flex;flex-direction:column;min-width:0;cursor:pointer;
   color:var(--label);background:var(--card);border-radius:18px;overflow:hidden;
   box-shadow:var(--sh-card);
   transition:transform .12s ease,box-shadow .18s ease;
+  -webkit-tap-highlight-color:rgba(0,0,0,.06);
 }
+.card:active{transform:scale(.988)}
 @media (hover:hover){
   .card:hover{transform:translateY(-1px);box-shadow:0 0 0 .5px rgba(60,60,67,.16),0 8px 22px rgba(0,0,0,.09)}
   .card[data-kind="up"]:hover{box-shadow:0 6px 18px rgba(139,68,201,.14)}
@@ -388,6 +390,7 @@ main{padding:2px 16px 0;max-width:1080px;margin:0 auto}
 .card[data-plat="weidian"] .go{color:var(--wd)}
 .card[data-kind="up"] .go{border-top-color:var(--up-line)}
 .go:active{background:var(--fill-2)}
+.go::after{content:"";position:absolute;inset:0;z-index:4}
 .go .chev{margin-left:auto;font-size:13px;line-height:1;font-weight:500;opacity:.5}
 .go:focus-visible{outline:2px solid var(--tb);outline-offset:-2px}
 
@@ -438,7 +441,7 @@ footer b{color:var(--label-2);font-weight:600}
 <div class="hero">
   <div class="kicker"><span class="live"></span>TAOBAO · WEIDIAN SELECT · 온라인 허브</div>
   <h1 class="lt">중국 로스 신상 허브</h1>
-  <p class="stamp">마지막 업데이트 2026-12-31 21:47</p>
+  <p class="stamp">마지막 업데이트 2026-12-31 23:21</p>
   <label class="search" id="search" for="q">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"/><path d="M15.5 15.5 20 20"/></svg>
     <input id="q" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="상품명·가게·브랜드·번호 (붙여넣기 가능)">
